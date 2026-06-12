@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Iron Mustang Automotive | Elite Collision & Luxury Restoration | Arvada CO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #03070a;
+            color: #eef2f5;
+            overflow-x: hidden;
+        }
+
+        /* Fullscreen Slideshow Background - Luxury Cars */
+        .slideshow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            object-fit: cover;
+            transition: opacity 1.5s ease-in-out;
+        }
+        
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 40%, rgba(0,0,0,0.45), rgba(0,0,0,0.85));
+            z-index: -1;
+        }
+
+        .noise-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjciIG51bU9jdGF2ZXM9IjMiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMDMiLz48L3N2Zz4=');
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            max-width: 1400px;
+            padding: 0.9rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 200;
+            background: rgba(3, 7, 10, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 80px;
+            border: 1px solid rgba(217, 140, 43, 0.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f9e7c2, #e3a445, #ffcc77);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #eae3d7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: #d98c2b; }
+        .phone-gold {
+            background: linear-gradient(95deg, #d98c2b, #c27821);
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 800;
+            color: #0a0f12;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 18px rgba(217,140,43,0.5);
+        }
+
+        /* Social Icons in Navigation */
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-left: 15px;
+        }
+        .social-icon {
+            color: #eae3d7;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(217,140,43,0.15);
+            border: 1px solid rgba(217,140,43,0.3);
+        }
+        .social-icon:hover {
+            color: #d98c2b;
+            transform: translateY(-3px);
+            background: rgba(217,140,43,0.3);
+            border-color: #d98c2b;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+        }
+        .whatsapp-float a {
+            color: white;
+            font-size: 2.2rem;
+            text-decoration: none;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            padding: 0 2rem;
+        }
+        .hero-content {
+            max-width: 1000px;
+            animation: fadeUp 1s ease-out;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #f5d0a0, #e09d42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #d1dbdf;
+            margin-bottom: 2rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #d98c2b, #f0aa4a);
+            padding: 1rem 2.8rem;
+            border-radius: 60px;
+            font-weight: 800;
+            color: #0a0f12;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(217,140,43,0.4);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid #d98c2b;
+            padding: 1rem 2.8rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        .btn-primary:hover, .btn-secondary:hover { transform: translateY(-5px); }
+
+        /* Section Styles */
+        .section-container {
+            position: relative;
+            z-index: 15;
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff2e0, #e0b57a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: rgba(8, 18, 22, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            overflow: hidden;
+            border: 1px solid rgba(217,140,43,0.3);
+            transition: all 0.4s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #d98c2b;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+        }
+        .service-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .service-card:hover .service-img {
+            transform: scale(1.03);
+        }
+        .service-body {
+            padding: 2rem;
+        }
+        .service-body h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #e8bc7e;
+        }
+        .btn-service {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #d98c2b;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid #d98c2b;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(145deg, #0e1a1e, #03080b);
+            padding: 5rem 2rem;
+            margin: 2rem 0;
+            border-radius: 3rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(217,140,43,0.08);
+            border-radius: 2rem;
+            border: 1px solid rgba(217,140,43,0.2);
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #d98c2b;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .review-card {
+            background: rgba(10, 22, 26, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 1.8rem;
+            padding: 2rem;
+            border-left: 5px solid #d98c2b;
+        }
+        .stars { color: #ffb347; margin-bottom: 1rem; }
+
+        /* Contact */
+        .contact-section {
+            background: radial-gradient(circle at 70% 20%, #0e1b20, #020608);
+            padding: 5rem 2rem;
+        }
+        .contact-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+        }
+        .form-glass {
+            flex: 1.2;
+            background: rgba(5, 15, 18, 0.8);
+            backdrop-filter: blur(16px);
+            padding: 2.5rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(217,140,43,0.4);
+        }
+        .map-glass {
+            flex: 1;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px black;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid #3f6b72;
+            border-radius: 1.5rem;
+            color: white;
+            font-family: inherit;
+        }
+        .submit-btn {
+            background: linear-gradient(95deg, #d98c2b, #b16d1c);
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 2rem;
+        }
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #020507;
+            border-top: 1px solid rgba(217,140,43,0.2);
+        }
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .footer-social a {
+            color: #b9c7cc;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+        .footer-social a:hover { color: #d98c2b; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { width: 95%; padding: 0.7rem 1.2rem; flex-wrap: wrap; gap: 10px; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .nav-links a { font-size: 0.7rem; }
+            .social-icons { margin-left: 0; }
+            .whatsapp-float { width: 55px; height: 55px; bottom: 20px; right: 20px; }
+            .whatsapp-float a { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slideshow Background Images - Luxury Cars -->
+<img class="slideshow-bg" id="slideshowBg" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85" alt="Luxury Porsche">
+<div class="gradient-overlay"></div>
+<div class="noise-texture"></div>
+
+<nav>
+    <div class="logo">IRON MUSTANG | AUTOMOTIVE</div>
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <div class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#services">SERVICES</a>
+            <a href="#reviews">REVIEWS</a>
+            <a href="#contact">CONTACT</a>
+            <a href="tel:7207207160" class="phone-gold"><i class="fas fa-shield-alt"></i> (720) 720-7160</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://wa.me/17207207160" target="_blank" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/@iron.mustang.auto?_r=1&_t=ZP-9789SSizhN9" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+</nav>
+
+<!-- Floating WhatsApp Button -->
+<div class="whatsapp-float">
+    <a href="https://wa.me/17207207160" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>IRON MUSTANG</h1>
+        <p>Precision Collision Repair • Paintless Dent Removal • Flawless Paint Matching • Arvada's Premier Auto Body Atelier</p>
+        <div class="btn-group">
+            <a href="tel:7207207160" class="btn-primary"><i class="fas fa-phone-alt"></i> CALL (720) 720-7160</a>
+            <a href="https://wa.me/17207207160" target="_blank" class="btn-secondary"><i class="fab fa-whatsapp"></i> WHATSAPP US</a>
+            <a href="#contact" class="btn-secondary"><i class="fas fa-calendar-alt"></i> BOOK APPOINTMENT</a>
+        </div>
+    </div>
+</section>
+
+<div class="section-container" id="services">
+    <h2>✦ MASTER LEVEL SERVICES ✦</h2>
+    <div class="services-grid">
+        <!-- Collision Repair -->
+        <div class="service-card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=85" alt="Real collision repair work">
+            <div class="service-body">
+                <h3><i class="fas fa-tools"></i> Collision & Frame Repair</h3>
+                <p>Laser-measured frame straightening, OEM structural restoration. We bring your vehicle back to factory safety specs.</p>
+                <a href="#contact" class="btn-service">GET ESTIMATE →</a>
+            </div>
+        </div>
+        <!-- Paintless Dent Repair -->
+        <div class="service-card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1617634264356-4df4c5cdb73c?auto=format&fit=crop&w=800&q=85" alt="Real paintless dent removal process">
+            <div class="service-body">
+                <h3><i class="fas fa-bolt"></i> Paintless Dent & Hail</h3>
+                <p>Colorado's PDR experts. Remove hail damage and dings without affecting your factory paint finish. Fast turnaround.</p>
+                <a href="#contact" class="btn-service">FIX DENTS →</a>
+            </div>
+        </div>
+        <!-- Premium Paint -->
+        <div class="service-card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1559302994-3f94ac7e586a?auto=format&fit=crop&w=800&q=85" alt="Real paint refinishing">
+            <div class="service-body">
+                <h3><i class="fas fa-palette"></i> Custom Paint & Refinish</h3>
+                <p>Spectrophotometer color matching + ceramic coating. Showroom shine, custom finishes, or factory-perfect resprays.</p>
+                <a href="#contact" class="btn-service">PAINT MATCH →</a>
+            </div>
+        </div>
+        <!-- Suspension & ADAS -->
+        <div class="service-card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=85" alt="Real suspension repair">
+            <div class="service-body">
+                <h3><i class="fas fa-cogs"></i> Suspension & ADAS</h3>
+                <p>Post-accident mechanical repair, airbag reset, alignment, and advanced driver assistance calibration.</p>
+                <a href="#contact" class="btn-service">BOOK DIAGNOSTIC →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <h2>✦ WHY ARVADA TRUSTS US ✦</h2>
+    <div class="stats-grid">
+        <div class="stat-item"><div class="stat-number" data-target="5842">0</div><p>Vehicles Restored</p><i class="fas fa-car" style="color:#d98c2b;"></i></div>
+        <div class="stat-item"><div class="stat-number" data-target="100">0</div><p>% Color Match Guarantee</p><i class="fas fa-check-circle"></i></div>
+        <div class="stat-item"><div class="stat-number" data-target="24">0</div><p>Hour Insurance Support</p><i class="fas fa-headset"></i></div>
+        <div class="stat-item"><div class="stat-number" data-target="15">0</div><p>Years of Excellence</p><i class="fas fa-trophy"></i></div>
+    </div>
+</div>
+
+<div class="section-container" id="reviews">
+    <h2>✦ REAL CUSTOMER REVIEWS ✦</h2>
+    <div class="reviews-grid">
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Iron Mustang fixed my truck after a nasty hailstorm. The paintless dent repair was incredible — you'd never know it was damaged. Professional and fast!"</p><strong>— Derek M.</strong></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Had a collision that crushed my rear quarter panel. They pulled the frame perfectly and the paint match is invisible. Best shop in Arvada."</p><strong>— Stephanie R.</strong></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"The custom paint on my Mustang is flawless. Iron Mustang's attention to detail is unmatched. Highly recommend for any body work."</p><strong>— Dan W.</strong></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Great communication, fair pricing, and top-notch quality. They fixed my door dent within a day. Will be my go-to from now on."</p><strong>— Jessica L.</strong></div>
+    </div>
+</div>
+
+<div class="contact-section" id="contact">
+    <div class="contact-wrapper">
+        <div class="form-glass">
+            <h2 style="text-align: left; margin-bottom: 1rem;">SECURE APPOINTMENT</h2>
+            <p style="margin-bottom: 1.5rem;">
+                <i class="fas fa-map-marker-alt"></i> <strong>6030 W 55th Pl, Arvada, CO 80002</strong><br>
+                <i class="fas fa-phone-alt"></i> <a href="tel:7207207160" style="color:#d98c2b;">(720) 720-7160</a> | 
+                <i class="fab fa-whatsapp" style="color:#25D366;"></i> <a href="https://wa.me/17207207160" target="_blank" style="color:#d98c2b;">WhatsApp</a> | 
+                <i class="fab fa-tiktok"></i> <a href="https://www.tiktok.com/@iron.mustang.auto?_r=1&_t=ZP-9789SSizhN9" target="_blank" style="color:#d98c2b;">@iron.mustang.auto</a><br>
+                Mon–Fri 8AM-5PM
+            </p>
+            <div id="formSuccess" style="display:none; background:#1d4d2e; padding:1rem; border-radius:1.5rem; margin-bottom:1rem;">✓ Request received! We'll confirm within 1 hour.</div>
+            <form name="contact" id="appointmentForm" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact">
+                <p style="display:none"><label>Don't fill: <input name="bot-field"></label></p>
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <select name="service" required>
+                    <option value="">Select Service</option>
+                    <option>Collision & Auto Body Repair</option>
+                    <option>Paintless Dent & Hail Repair</option>
+                    <option>Premium Paint & Refinishing</option>
+                    <option>Suspension & ADAS Calibration</option>
+                </select>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <input type="date" name="appt-date" id="apptDate" style="flex:1" required>
+                    <select name="appt-time" style="flex:1" required>
+                        <option value="">Time</option><option>08:00 AM</option><option>09:30 AM</option>
+                        <option>11:00 AM</option><option>01:00 PM</option><option>02:30 PM</option><option>04:00 PM</option>
+                    </select>
+                </div>
+                <textarea name="message" rows="3" placeholder="Vehicle details (Year, Make, Model, Damage description)" required></textarea>
+                <button type="submit" class="submit-btn" id="submitBtn"><i class="fas fa-shield-alt"></i> CONFIRM APPOINTMENT</button>
+                <div class="secure-badge"><i class="fas fa-lock"></i> 256-bit SSL Encrypted • Your data is secure</div>
+            </form>
+        </div>
+        <div class="map-glass">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3066.593063159605!2d-105.078914523778!3d39.77411437158271!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b8226fbc6f529%3A0x8a4b2e7b1b7b7b7b!2s6030%20W%2055th%20Pl%2C%20Arvada%2C%20CO%2080002!5e0!3m2!1sen!2sus!4v1710254058872!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 IRON MUSTANG AUTOMOTIVE — Precision Collision, Dent Repair & Restoration | Arvada, Colorado</p>
+    <p><a href="tel:7207207160" style="color:#d98c2b;">(720) 720-7160</a> | 6030 W 55th Pl, Arvada, CO 80002</p>
+    <div class="footer-social">
+        <a href="tel:7207207160"><i class="fas fa-phone-alt"></i></a>
+        <a href="https://wa.me/17207207160" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.tiktok.com/@iron.mustang.auto?_r=1&_t=ZP-9789SSizhN9" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+    </div>
+</footer>
+
+<script>
+    // Luxury Car Background Slideshow Array
+    const carImages = [
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85",
+        "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1920&q=85",
+        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1920&q=85",
+        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920&q=85",
+        "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1920&q=85",
+        "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1920&q=85",
+        "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1920&q=85"
+    ];
+    
+    let currentIndex = 0;
+    const bgElement = document.getElementById('slideshowBg');
+    
+    function rotateBackground() {
+        currentIndex = (currentIndex + 1) % carImages.length;
+        bgElement.style.opacity = '0';
+        setTimeout(() => {
+            bgElement.src = carImages[currentIndex];
+            bgElement.style.opacity = '1';
+        }, 800);
+    }
+    setInterval(rotateBackground, 6000);
+    bgElement.style.opacity = '1';
+    bgElement.style.transition = 'opacity 1.2s ease-in-out';
+
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from(".service-card", {
+        scrollTrigger: { trigger: "#services", start: "top 80%" },
+        duration: 0.9, y: 50, opacity: 0, stagger: 0.2, ease: "back.out(0.6)"
+    });
+    gsap.from(".review-card", {
+        scrollTrigger: { trigger: "#reviews", start: "top 80%" },
+        duration: 0.8, scale: 0.95, opacity: 0, stagger: 0.15
+    });
+    gsap.from(".stat-item", {
+        scrollTrigger: { trigger: ".stats-section", start: "top 80%" },
+        duration: 0.6, y: 30, opacity: 0, stagger: 0.1
+    });
+
+    // Counter Animation
+    const counters = document.querySelectorAll('.stat-number');
+    counters.forEach(counter => {
+        const updateCount = () => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const current = parseInt(counter.innerText);
+            const increment = target / 55;
+            if(current < target) {
+                counter.innerText = Math.ceil(current + increment);
+                setTimeout(updateCount, 30);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) updateCount();
+        }, { threshold: 0.5 });
+        observer.observe(counter);
+    });
+
+    // Date Picker Validation
+    const datePicker = document.getElementById('apptDate');
+    if(datePicker) {
+        const today = new Date().toISOString().split('T')[0];
+        datePicker.setAttribute('min', today);
+        datePicker.addEventListener('change', function() {
+            const selected = new Date(this.value);
+            if(selected.getUTCDay() === 0 || selected.getUTCDay() === 6) {
+                alert("Weekend appointments are available by special request. Please call us or choose a weekday.");
+                this.value = "";
+            }
+        });
+    }
+
+    // Netlify Form Submission
+    const form = document.getElementById('appointmentForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successDiv = document.getElementById('formSuccess');
+    if(form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = "Submitting...";
+            try {
+                const formData = new FormData(form);
+                const response = await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(formData).toString()
+                });
+                if(response.ok) {
+                    form.style.display = 'none';
+                    successDiv.style.display = 'block';
+                } else throw new Error();
+            } catch(err) {
+                alert("Please call us directly at (720) 720-7160 or WhatsApp to book. We apologize for the inconvenience.");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = "<i class='fas fa-shield-alt'></i> CONFIRM APPOINTMENT";
+            }
+        });
+    }
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = this.getAttribute('href');
+            if(target === "#" || target === "") return;
+            const element = document.querySelector(target);
+            if(element) {
+                e.preventDefault();
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
