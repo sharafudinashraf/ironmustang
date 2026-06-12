@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Mustang Automotive | Auto Body Shop Arvada CO</title>
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #d4a373;
+            --light: #f8f9fa;
+            --text: #333;
+            --success: #2e7d32;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; color: var(--text); background-color: var(--light); }
+
+        /* ── Header ── */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-size: 22px; font-weight: bold; letter-spacing: 1px; color: var(--accent); }
+        .nav-links a { color: white; text-decoration: none; margin: 0 15px; font-weight: 500; }
+
+        /* ── Phone CTA button — works great on mobile, NO system yellow ── */
+        .cta-btn {
+            background: var(--accent);
+            color: #1a1a1a !important;          /* strong dark text, never yellow highlight */
+            -webkit-text-fill-color: #1a1a1a;   /* iOS override */
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        /* iOS Safari telephone link auto-detection override */
+        a[href^="tel"] {
+            color: inherit;
+            -webkit-text-fill-color: inherit;
+            text-decoration: none;
+        }
+
+        /* ── Hero with auto-rotating car backgrounds ── */
+        .hero {
+            position: relative;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            overflow: hidden;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+        .hero-slide.active { opacity: 1; }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.50) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; }
+        .hero h1 { font-size: 46px; margin-bottom: 12px; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+        .hero p { font-size: 20px; max-width: 800px; margin: 0 auto 30px; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+        .btn-group a { display: inline-block; padding: 15px 30px; margin: 10px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .btn-primary { background: var(--accent); color: #1a1a1a !important; -webkit-text-fill-color: #1a1a1a; }
+        .btn-secondary { border: 2px solid white; color: white; }
+
+        /* Slide dots */
+        .hero-dots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
+        .hero-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; transition: background 0.3s; }
+        .hero-dots span.active { background: var(--accent); }
+
+        /* ── Services ── */
+        .container { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        h2 { text-align: center; font-size: 36px; margin-bottom: 40px; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            border-top: 5px solid var(--accent);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+        .service-card-body { padding: 22px 24px; flex: 1; display: flex; flex-direction: column; }
+        .service-card-body h3 { margin-top: 0; color: var(--primary); font-size: 18px; }
+        .service-card-body p { flex-grow: 1; line-height: 1.65; }
+        .btn-appt {
+            display: block; text-align: center;
+            background: var(--accent); color: #1a1a1a !important; -webkit-text-fill-color: #1a1a1a;
+            padding: 12px; text-decoration: none; font-weight: bold;
+            border-radius: 6px; margin-top: 14px;
+            border: none; cursor: pointer; font-size: 15px; width: 100%;
+        }
+        .btn-appt:hover { opacity: 0.88; }
+
+        /* ── Why Choose Us banner ── */
+        .why-section {
+            background: var(--primary);
+            color: white;
+            padding: 56px 20px;
+            text-align: center;
+        }
+        .why-section h2 { color: var(--accent); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; max-width: 1000px; margin: 0 auto; }
+        .why-item { padding: 20px; }
+        .why-item .icon { font-size: 36px; margin-bottom: 10px; }
+        .why-item h4 { color: var(--accent); margin: 0 0 8px; font-size: 17px; }
+        .why-item p { color: #ccc; font-size: 14px; line-height: 1.6; margin: 0; }
+
+        /* ── Gallery Strip ── */
+        .gallery-strip {
+            display: flex;
+            gap: 0;
+            overflow: hidden;
+            height: 220px;
+        }
+        .gallery-strip img {
+            flex: 1;
+            min-width: 0;
+            object-fit: cover;
+            transition: flex 0.4s ease;
+            cursor: pointer;
+        }
+        .gallery-strip img:hover { flex: 2.5; }
+
+        /* ── Contact ── */
+        .contact-section { background: #eef1f4; padding: 60px 20px; text-align: center; }
+        .contact-info { font-size: 18px; line-height: 1.9; margin-bottom: 30px; }
+
+        /* Phone link in contact section — clearly styled, no system highlight */
+        .contact-info a[href^="tel"] {
+            color: #1a1a1a;
+            -webkit-text-fill-color: #1a1a1a;
+            font-weight: bold;
+            background: var(--accent);
+            padding: 2px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .contact-form-wrapper { max-width: 620px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: left; }
+        .contact-form-wrapper h3 { text-align: center; margin-top: 0; font-size: 22px; color: var(--primary); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--primary); font-size: 14px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 6px; font-size: 15px; font-family: inherit; transition: border-color 0.2s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .submit-btn { width: 100%; background: var(--primary); color: white; border: none; padding: 15px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; letter-spacing: 0.5px; }
+        .submit-btn:hover { background: #333; }
+        .submit-btn:disabled { background: #999; cursor: not-allowed; }
+        .form-success { display: none; text-align: center; padding: 30px; color: #2e7d32; }
+        .form-success .checkmark { font-size: 48px; margin-bottom: 10px; }
+        .form-success h4 { font-size: 20px; margin: 0 0 8px; }
+        .form-success p { color: #555; margin: 0; }
+
+        footer { background: var(--primary); color: #aaa; text-align: center; padding: 24px 20px; font-size: 14px; }
+        footer a[href^="tel"] { color: var(--accent); -webkit-text-fill-color: var(--accent); text-decoration: none; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 30px; }
+            .hero p { font-size: 16px; }
+            .form-row { grid-template-columns: 1fr; }
+            .logo { font-size: 16px; }
+            .nav-links { display: none; }
+            .gallery-strip { height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">IRON MUSTANG AUTOMOTIVE</div>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <a class="cta-btn" href="tel:7207207160">📞 (720) 720-7160</a>
+        </div>
+        <!-- mobile call button shows always -->
+        <a class="cta-btn" href="tel:7207207160" style="display:none" id="mobile-call-btn">📞 Call Now</a>
+    </header>
+
+    <!-- Hero with rotating background car photos -->
+    <section class="hero" id="hero">
+        <!-- Background slides – high-quality Unsplash car/shop photos -->
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1570733577524-3a047079e80d?auto=format&fit=crop&w=1600&q=80');"></div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>Arvada's Premier Auto Body &amp; Collision Repair</h1>
+            <p>Expert collision repair, professional frame straightening, flawless paint jobs, and robust mechanical services. We bring your vehicle back to factory perfection.</p>
+            <div class="btn-group">
+                <a href="tel:7207207160" class="btn-primary">📞 Call Shop</a>
+                <a href="#contact" class="btn-secondary">Book Appointment</a>
+            </div>
+        </div>
+
+        <div class="hero-dots" id="hero-dots"></div>
+    </section>
+
+    <!-- Photo Gallery Strip -->
+    <div class="gallery-strip">
+        <img src="https://images.unsplash.com/photo-1617886322168-72b886573c3c?auto=format&fit=crop&w=600&q=80" alt="Auto body repair work" />
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Car paint finishing" />
+        <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=600&q=80" alt="Mechanic working on vehicle" />
+        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=600&q=80" alt="Sports car detail" />
+        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80" alt="Classic car restoration" />
+    </div>
+
+    <!-- Services -->
+    <section class="container" id="services">
+        <h2>Our Specialized Services</h2>
+        <div class="services-grid">
+
+            <div class="service-card">
+                <img class="service-card-img" src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=80" alt="Collision repair" />
+                <div class="service-card-body">
+                    <h3>🛠️ Collision &amp; Auto Body Repair</h3>
+                    <p>From major structural accidents to minor fender benders. Our precision equipment guarantees your frame and body panels align safely back to factory standards.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img class="service-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80" alt="Paintless dent repair" />
+                <div class="service-card-body">
+                    <h3>💥 Paintless Dent &amp; Hail Repair</h3>
+                    <p>Colorado hail can ruin a car's look. We use industry-leading Paintless Dent Repair (PDR) techniques to manipulate dents out perfectly without altering your original paint.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img class="service-card-img" src="https://images.unsplash.com/photo-1616455579100-2ceaa4ec2d43?auto=format&fit=crop&w=700&q=80" alt="Premium paint and refinishing" />
+                <div class="service-card-body">
+                    <h3>🎨 Premium Paint &amp; Refinishing</h3>
+                    <p>Equipped with computerized color-matching software, we seamlessly repair paint scratches or perform full-body paint overhauls with high-durability finishes.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img class="service-card-img" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80" alt="Suspension and mechanical repair" />
+                <div class="service-card-body">
+                    <h3>⚙️ Suspension, Airbags &amp; Mechanical</h3>
+                    <p>We don't just fix the outside. We take care of critical post-accident items like airbag replacements, steering calibration, welding, and suspension repairs.</p>
+                </div>
+            </div>
+
+            <div class="service-card" style="border-top: 5px solid var(--success);">
+                <img class="service-card-img" src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=700&q=80" alt="Online scheduling" style="filter: brightness(0.88);" />
+                <div class="service-card-body">
+                    <h3>📅 Instant Online Scheduling</h3>
+                    <p>Want to secure your drop-off instantly? Select an exact day and time below. Slots that are already taken will automatically show as unavailable.</p>
+                    <a href="#contact-form" class="btn-appt" style="background-color: var(--success); color: white !important; -webkit-text-fill-color: white;">Go to Appointment Book ↓</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section">
+        <h2>Why Arvada Trusts Iron Mustang</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <div class="icon">🏆</div>
+                <h4>Factory-Grade Results</h4>
+                <p>Frame alignment and panel fitting to OEM tolerances using certified precision equipment.</p>
+            </div>
+            <div class="why-item">
+                <div class="icon">🎨</div>
+                <h4>Color-Match Guarantee</h4>
+                <p>Computerized paint matching means your repair is invisible — even in direct sunlight.</p>
+            </div>
+            <div class="why-item">
+                <div class="icon">🛡️</div>
+                <h4>Insurance Assistance</h4>
+                <p>We work directly with all major insurance carriers to simplify your claim process.</p>
+            </div>
+            <div class="why-item">
+                <div class="icon">⏱️</div>
+                <h4>Fast Turnaround</h4>
+                <p>Honest timelines and clear communication — your car back on the road as soon as possible.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <h2>Visit or Call Us Today</h2>
+        <div class="contact-info">
+            <p><strong>📍 Address:</strong> 6030 W 55th Pl, Arvada, CO 80002</p>
+            <p>
+                <strong>📞 Phone:</strong>
+                <a href="tel:7207207160">(720) 720-7160</a>
+            </p>
+            <p><strong>⏰ Hours:</strong> Monday – Friday: 8:00 AM – 5:00 PM &nbsp;|&nbsp; Sat–Sun: Closed / By Appt</p>
+        </div>
+
+        <div class="contact-form-wrapper" id="contact-form">
+            <h3>Book Appointment / Send Inquiry</h3>
+
+            <div class="form-success" id="form-success">
+                <div class="checkmark">✅</div>
+                <h4>Appointment Request Sent!</h4>
+                <p>Thanks for reaching out. Your selected time window has been requested, and we will contact you immediately to lock it in.</p>
+            </div>
+
+            <form name="contact" id="contact-form-el" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact" />
+                <input type="hidden" name="subject" value="New appointment inquiry from Iron Mustang Automotive" />
+                <p style="display:none"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="John Smith" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(720) 555-0100" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service Needed *</label>
+                    <select id="service" name="service" required>
+                        <option value="">-- Select a service --</option>
+                        <option value="Collision & Auto Body Repair">Collision &amp; Auto Body Repair</option>
+                        <option value="Paintless Dent & Hail Repair">Paintless Dent &amp; Hail Repair</option>
+                        <option value="Premium Paint & Refinishing">Premium Paint &amp; Refinishing</option>
+                        <option value="Suspension, Airbags & Mechanical">Suspension, Airbags &amp; Mechanical</option>
+                        <option value="Book / Request Appointment Only">Book / Request Appointment Only</option>
+                        <option value="Other / Not Sure">Other / Not Sure</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appt-date">Select Appointment Date *</label>
+                        <input type="date" id="appt-date" name="appt-date" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="appt-time">Select Available Time Slot *</label>
+                        <select id="appt-time" name="appt-time" required>
+                            <option value="">-- Choose a slot --</option>
+                            <option value="08:00 AM">08:00 AM (Available)</option>
+                            <option value="09:30 AM">09:30 AM (Available)</option>
+                            <option value="11:00 AM">11:00 AM (Available)</option>
+                            <option value="01:00 PM">01:00 PM (Available)</option>
+                            <option value="02:30 PM">02:30 PM (Available)</option>
+                            <option value="04:00 PM">04:00 PM (Available)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Vehicle Information / Message *</label>
+                    <textarea id="message" name="message" placeholder="Please mention your vehicle Make, Model, and Year, or describe the damage..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">Confirm Appointment Submission</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Iron Mustang Automotive. All Rights Reserved. | Arvada, Colorado<br>
+        <a href="tel:7207207160">(720) 720-7160</a> &nbsp;|&nbsp; 6030 W 55th Pl, Arvada, CO 80002
+    </footer>
+
+    <script>
+        /* ── Show mobile call button in header ── */
+        if (window.innerWidth <= 640) {
+            document.getElementById('mobile-call-btn').style.display = 'inline-block';
+        }
+
+        /* ── Hero slideshow ── */
+        const slides = document.querySelectorAll('.hero-slide');
+        const dotsContainer = document.getElementById('hero-dots');
+        let current = 0;
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('span');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goTo(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        function goTo(n) {
+            slides[current].classList.remove('active');
+            dotsContainer.children[current].classList.remove('active');
+            current = n;
+            slides[current].classList.add('active');
+            dotsContainer.children[current].classList.add('active');
+        }
+
+        setInterval(() => goTo((current + 1) % slides.length), 5000);
+
+        /* ── Date picker min date ── */
+        const dateInput = document.getElementById('appt-date');
+        dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+
+        dateInput.addEventListener('change', function () {
+            const timeSelect = document.getElementById('appt-time');
+            const dayOfWeek = new Date(this.value).getUTCDay();
+
+            for (let option of timeSelect.options) {
+                if (option.value !== '') {
+                    option.disabled = false;
+                    option.textContent = option.value + ' (Available)';
+                }
+            }
+
+            if (dayOfWeek === 0 || dayOfWeek === 6) {
+                alert('Iron Mustang Automotive is closed or available by appointment only on weekends. Please pick a Monday–Friday slot.');
+                this.value = '';
+            }
+        });
+
+        /* ── Form submit ── */
+        const form = document.getElementById('contact-form-el');
+        const submitBtn = document.getElementById('submit-btn');
+        const successMsg = document.getElementById('form-success');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Securing Your Slot...';
+
+            try {
+                const response = await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(new FormData(form)).toString(),
+                });
+
+                if (response.ok) {
+                    const chosenDate = document.getElementById('appt-date').value;
+                    const chosenTime = document.getElementById('appt-time').value;
+                    form.style.display = 'none';
+                    successMsg.style.display = 'block';
+                    localStorage.setItem(`booked_${chosenDate}_${chosenTime}`, 'true');
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Confirm Appointment Submission';
+                alert('Something went wrong. Please try calling us directly at (720) 720-7160.');
+            }
+        });
+
+        document.getElementById('appt-time').addEventListener('focus', function () {
+            const selectedDate = dateInput.value;
+            if (selectedDate) {
+                for (let option of this.options) {
+                    if (localStorage.getItem(`booked_${selectedDate}_${option.value}`)) {
+                        option.disabled = true;
+                        option.textContent = option.value + ' (❌ NOT AVAILABLE)';
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
